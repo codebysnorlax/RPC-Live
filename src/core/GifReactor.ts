@@ -1,15 +1,17 @@
 export type GifSituation =
   | 'danger'        // any species drops to ≤4
   | 'comeback'      // a species that was ≤4 recovers above 4
-  | 'extinction'    // a species hits 0
+  | 'extinction'    // user bet species hits 0
+  | 'enemy_extinction' // enemy species hits 0
   | 'domination'    // one species has >70% of total
   | null;
 
 export const GIF_MAP: Record<NonNullable<GifSituation>, string> = {
-  danger:     '/gifs/ohno-oh.gif',
-  comeback:   '/gifs/yesyesyes.gif',
-  extinction: '/gifs/guy-crying-meme-guy-crying.gif',
-  domination: '/gifs/mind-blown.gif',
+  danger:           '/gifs/ohno-oh.gif',
+  comeback:         '/gifs/yesyesyes.gif',
+  extinction:       '/gifs/guy-crying-meme-guy-crying.gif',
+  enemy_extinction: '/gifs/rat-cry-mouse-cutie.gif',
+  domination:       '/gifs/mind-blown.gif',
 };
 
 export interface GifState {
@@ -59,7 +61,19 @@ export function detectGifSituation(
     }
   }
 
-  // If in cooldown, check for pending
+  // --- 1. EXTINCTION: a species is at 0 (FORCE OVERRIDE COOLDOWN) ---
+  for (const t of ['rock', 'paper', 'scissors'] as const) {
+    if (counts[t] === 0 && total > 0 && !_tracker.extinctionFired[t]) {
+      _tracker.extinctionFired[t] = true;
+      if (bet === t) {
+        return fire('extinction', now, true); // User bet died (crying man)
+      } else {
+        return fire('enemy_extinction', now, true); // Enemy died (rat crying)
+      }
+    }
+  }
+
+  // If in cooldown, block all lower-priority GIFs
   if (inCooldown) {
     return none();
   }
@@ -72,16 +86,6 @@ export function detectGifSituation(
       _tracker.lastGifTime = now;
       _tracker.lastSituation = p.situation;
       return p;
-    }
-  }
-
-  // --- 1. EXTINCTION: a species is at 0 ---
-  for (const t of ['rock', 'paper', 'scissors'] as const) {
-    if (counts[t] === 0 && total > 0 && !_tracker.extinctionFired[t]) {
-      _tracker.extinctionFired[t] = true;
-      if (!bet || bet === t) {
-        return fire('extinction', now);
-      }
     }
   }
 
@@ -114,14 +118,19 @@ export function detectGifSituation(
   return none();
 }
 
-function fire(situation: NonNullable<GifSituation>, now: number): GifState {
-  // Don't show the same GIF twice in a row
-  if (situation === _tracker.lastSituation) {
+function fire(situation: NonNullable<GifSituation>, now: number, force: boolean = false): GifState {
+  // Don't show the same GIF twice in a row (unless forced)
+  if (!force && situation === _tracker.lastSituation) {
     return none();
   }
   
-  // Base duration is 3s, comeback is random 5-7s
-  const duration = situation === 'comeback' ? Math.floor(Math.random() * 2000) + 5000 : 3000;
+  // Base duration is 3s, comeback is random 5-7s, enemy extinction is random 6-10s
+  let duration = 3000;
+  if (situation === 'comeback') {
+    duration = Math.floor(Math.random() * 2000) + 5000;
+  } else if (situation === 'enemy_extinction') {
+    duration = Math.floor(Math.random() * 4000) + 6000;
+  }
   
   _tracker.lastGifTime = now;
   _tracker.lastSituation = situation;

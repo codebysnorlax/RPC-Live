@@ -8,9 +8,17 @@ import { RippleButton } from './ui/RippleButton';
 interface Props {
   winner: EntityType | null;
   bet: EntityType | null;
+  duration?: number;
   onRestart: () => void;
   theme: 'light' | 'dark';
 }
+
+const formatTime = (seconds?: number) => {
+  if (seconds === undefined) return '00:00';
+  const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+  const s = (seconds % 60).toString().padStart(2, '0');
+  return `${m}:${s}`;
+};
 
 const CROWN_SVG = `
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -18,7 +26,7 @@ const CROWN_SVG = `
 </svg>
 `;
 
-export function VictoryScreen({ winner, bet, onRestart, theme }: Props) {
+export function VictoryScreen({ winner, bet, duration, onRestart, theme }: Props) {
   const isLight = theme === 'light';
   const containerRef = useRef<HTMLDivElement>(null);
   const iconRef = useRef<HTMLDivElement>(null);
@@ -91,6 +99,12 @@ export function VictoryScreen({ winner, bet, onRestart, theme }: Props) {
             <div className={`overflow-hidden ${wonBet ? "text-green-500 drop-shadow-[0_0_15px_rgba(34,197,94,0.5)]" : "text-red-500 drop-shadow-[0_0_15px_rgba(239,68,68,0.5)]"}`}>
               <SplittingText text={wonBet ? "VICTORY" : "DEFEATED"} delay={0.2} />
             </div>
+          </div>
+        )}
+
+        {duration !== undefined && (
+          <div className="text-xs md:text-sm font-bold tracking-[0.2em] text-white/50 uppercase mt-2">
+            Time Taken: {formatTime(duration)}
           </div>
         )}
 

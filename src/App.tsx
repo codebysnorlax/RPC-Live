@@ -107,13 +107,8 @@ export default function App() {
   // GIF REACTOR: winning gif on game end
   useEffect(() => {
     if (gameState === 'ended' && bet && winner === bet) {
-      const duration = Math.floor(Math.random() * 3000) + 3000; // 3 to 6 seconds
-      setGifState({ situation: 'winning' as any, gifUrl: '/gifs/scuba-scuba-cat-chill.gif', label: '', duration });
       if (gifTimerRef.current) clearTimeout(gifTimerRef.current);
-      gifTimerRef.current = setTimeout(
-        () => setGifState({ situation: null, gifUrl: null, label: '' }),
-        duration
-      );
+      setGifState({ situation: 'winning' as any, gifUrl: '/gifs/scuba-scuba-cat-chill.gif', label: '' });
     }
   }, [gameState, winner, bet]);
 
@@ -180,6 +175,16 @@ export default function App() {
   const handleStart = (selectedBet: EntityType | null, initialCounts: { rock: number, paper: number, scissors: number }, speed: number) => {
     setBet(selectedBet);
     setWinner(null);
+    setStats({
+      total: initialCounts.rock + initialCounts.paper + initialCounts.scissors,
+      rock: initialCounts.rock,
+      paper: initialCounts.paper,
+      scissors: initialCounts.scissors,
+      collisions: 0,
+      conversions: 0,
+      fps: 0,
+      duration: 0
+    });
     updateSettings({ timeScale: speed });
     engineRef.current?.reset(initialCounts.rock, initialCounts.paper, initialCounts.scissors);
     engineRef.current?.start();
@@ -190,6 +195,7 @@ export default function App() {
     // GIF REACTOR: reset tracker on restart
     resetGifTracker();
     setGifState({ situation: null, gifUrl: null, label: '' });
+    setStats({ total: 0, rock: 0, paper: 0, scissors: 0, collisions: 0, conversions: 0, fps: 0, duration: 0 });
     engineRef.current?.reset(0, 0, 0);
     engineRef.current?.stop();
     setGameState('betting');
@@ -220,6 +226,7 @@ export default function App() {
         <VictoryScreen 
           winner={winner} 
           bet={bet} 
+          duration={stats.duration}
           onRestart={handleRestart} 
           theme={settings.theme}
         />
