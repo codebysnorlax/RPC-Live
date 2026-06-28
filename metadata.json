@@ -1,0 +1,6 @@
+{
+  "name": "Rock Paper Scissors Simulation",
+  "description": "An endless 2D physics simulation of Rock, Paper, Scissors using Matter.js, with live controls, statistics, and particle effects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
