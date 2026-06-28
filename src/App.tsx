@@ -249,22 +249,14 @@ export default function App() {
 
           {/* GIF REACTOR: overlay */}
           {gifState.gifUrl && (
-            <div style={{
-              position: 'absolute',
-              bottom: 20,
-              left: 20,
-              zIndex: 50,
-              animation: 'gifFadeIn 0.3s ease',
-              pointerEvents: 'none',
-            }}>
+            <div 
+              className="absolute bottom-16 left-4 sm:bottom-20 sm:left-6 md:bottom-8 md:left-8 z-50 pointer-events-none"
+              style={{ animation: 'gifFadeIn 0.3s ease' }}
+            >
               <img
                 src={gifState.gifUrl}
                 alt=""
-                style={{
-                  width: 140,
-                  borderRadius: 12,
-                  border: '2px solid rgba(255,255,255,0.2)',
-                }}
+                className="w-24 sm:w-28 md:w-36 lg:w-40 rounded-xl border-2 border-white/20 shadow-lg object-contain"
               />
             </div>
           )}
