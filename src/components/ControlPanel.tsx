@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { GameSettings } from '../core/types';
-import { X, Minus, Plus, Twitter, Linkedin, Mail, Github, Instagram, BookOpen, Maximize2, Minimize2 } from 'lucide-react';
+import { X, Minus, Plus, Twitter, Linkedin, Mail, Github, Instagram, BookOpen, Maximize2, Minimize2, Download } from 'lucide-react';
 import ElasticSlider from './ui/ElasticSlider';
 import { motion, AnimatePresence } from 'motion/react';
 import { SplittingText } from './ui/SplittingText';
@@ -9,9 +9,11 @@ interface Props {
   settings: GameSettings;
   onChange: (settings: Partial<GameSettings>) => void;
   onClose: () => void;
+  canInstall?: boolean;
+  onInstall?: () => void;
 }
 
-export function ControlPanel({ settings, onChange, onClose }: Props) {
+export function ControlPanel({ settings, onChange, onClose, canInstall, onInstall }: Props) {
   const isLight = settings.theme === 'light';
 
   const [isFullscreen, setIsFullscreen] = useState(!!document.fullscreenElement);
@@ -237,6 +239,16 @@ export function ControlPanel({ settings, onChange, onClose }: Props) {
                     transition={{ duration: 0.15, ease: "easeOut" }}
                   />
                 </div>
+
+                {canInstall && (
+                  <button 
+                    onClick={onInstall}
+                    className="mt-4 flex items-center gap-2 px-6 py-2.5 rounded-full font-bold uppercase tracking-widest text-xs transition-all shadow-lg bg-green-500 hover:bg-green-400 text-green-950"
+                  >
+                    <Download className="w-4 h-4" />
+                    Install App
+                  </button>
+                )}
               </div>
             )}
           </motion.div>

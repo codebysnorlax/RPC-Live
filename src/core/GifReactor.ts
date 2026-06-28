@@ -45,6 +45,7 @@ export function detectGifSituation(
     scissors: number;
     total: number;
   },
+  bet: string | null
 ): GifState {
   const { rock, paper, scissors, total } = stats;
   const counts = { rock, paper, scissors };
@@ -78,7 +79,9 @@ export function detectGifSituation(
   for (const t of ['rock', 'paper', 'scissors'] as const) {
     if (counts[t] === 0 && total > 0 && !_tracker.extinctionFired[t]) {
       _tracker.extinctionFired[t] = true;
-      return fire('extinction', now);
+      if (!bet || bet === t) {
+        return fire('extinction', now);
+      }
     }
   }
 

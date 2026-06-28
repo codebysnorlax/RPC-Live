@@ -30,6 +30,25 @@ export default function App() {
 
   const [focusMode, setFocusMode] = useState(false);
   const [showControls, setShowControls] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<any>(null);
+
+  useEffect(() => {
+    const handleBeforeInstallPrompt = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e);
+    };
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    return () => window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+  }, []);
+
+  const handleInstallApp = async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    const { outcome } = await installPrompt.userChoice;
+    if (outcome === 'accepted') {
+      setInstallPrompt(null);
+    }
+  };
 
   // GIF REACTOR: state
   const [gifState, setGifState] = useState<GifState>({ situation: null, gifUrl: null, label: '' });
@@ -74,7 +93,7 @@ export default function App() {
   // GIF REACTOR: detect situations on stats change
   useEffect(() => {
     if (gameState !== 'playing') return;
-    const gifResult = detectGifSituation(stats);
+    const gifResult = detectGifSituation(stats, bet);
     if (gifResult.situation !== null) {
       setGifState(gifResult);
       if (gifTimerRef.current) clearTimeout(gifTimerRef.current);
@@ -83,7 +102,20 @@ export default function App() {
         gifResult.duration || 3000
       );
     }
-  }, [stats, gameState]);
+  }, [stats, gameState, bet]);
+
+  // GIF REACTOR: winning gif on game end
+  useEffect(() => {
+    if (gameState === 'ended' && bet && winner === bet) {
+      const duration = Math.floor(Math.random() * 3000) + 3000; // 3 to 6 seconds
+      setGifState({ situation: 'winning' as any, gifUrl: '/gifs/scuba-scuba-cat-chill.gif', label: '', duration });
+      if (gifTimerRef.current) clearTimeout(gifTimerRef.current);
+      gifTimerRef.current = setTimeout(
+        () => setGifState({ situation: null, gifUrl: null, label: '' }),
+        duration
+      );
+    }
+  }, [gameState, winner, bet]);
 
   // Initialization
   useEffect(() => {
@@ -211,23 +243,25 @@ export default function App() {
             {showControls && (
               <Popover.Portal forceMount>
                 <Popover.Content 
-                  asChild 
-                  side="top" 
+                  className="z-40 outline-none" 
+                  side="top"
                   sideOffset={16} 
                   align="end"
                   collisionPadding={16}
-                  className="z-50"
+                  asChild
                 >
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.95, x: 20 }}
-                    animate={{ opacity: 1, scale: 1, x: 0 }}
-                    exit={{ opacity: 0, scale: 0.95, x: 20 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                    initial={{ opacity: 0, scale: 0.95, y: 10 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.95, y: 10 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
                   >
                     <ControlPanel 
                       settings={settings}
                       onChange={updateSettings}
                       onClose={() => setShowControls(false)}
+                      canInstall={!!installPrompt}
+                      onInstall={handleInstallApp}
                     />
                   </motion.div>
                 </Popover.Content>
