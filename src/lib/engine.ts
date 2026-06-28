@@ -18,7 +18,7 @@ export class SimulationEngine {
   width: number = 0;
   height: number = 0;
   
-  stats: Stats = { total: 0, rock: 0, paper: 0, scissors: 0, collisions: 0, conversions: 0, fps: 0 };
+  stats: Stats = { total: 0, rock: 0, paper: 0, scissors: 0, collisions: 0, conversions: 0, fps: 0, duration: 0 };
   
   initialStats = { rock: 0, paper: 0, scissors: 0 };
   startTime: number = 0;
@@ -180,7 +180,7 @@ export class SimulationEngine {
     
     this.initialStats = { rock: r, paper: p, scissors: s };
     this.startTime = Date.now();
-    this.stats = { total: r + p + s, rock: r, paper: p, scissors: s, collisions: 0, conversions: 0, fps: 0 };
+    this.stats = { total: r + p + s, rock: r, paper: p, scissors: s, collisions: 0, conversions: 0, fps: 0, duration: 0 };
     this.victoryAnnounced = false;
   }
 
@@ -437,6 +437,11 @@ export class SimulationEngine {
       this.stats.fps = Math.round((this.frameCount * 1000) / (timestamp - this.lastStatsUpdate));
       this.frameCount = 0;
       this.lastStatsUpdate = timestamp;
+      
+      if (this.startTime > 0 && !this.victoryAnnounced) {
+        this.stats.duration = Math.floor((Date.now() - this.startTime) / 1000);
+      }
+      
       this.onStatsUpdate?.({ ...this.stats });
     }
 

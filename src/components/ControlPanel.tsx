@@ -43,33 +43,29 @@ export function ControlPanel({ settings, onChange, onClose }: Props) {
 
   return (
     <div 
-      className={`w-[calc(100vw-32px)] sm:w-[360px] h-[72vh] sm:h-[580px] max-h-[85vh] flex flex-col rounded-3xl shadow-2xl overflow-hidden transition-all duration-300 ${isLight ? 'bg-white/80 backdrop-blur-2xl border border-white/60 shadow-[0_20px_40px_rgba(0,0,0,0.1)]' : 'bg-zinc-950/90 backdrop-blur-xl border border-zinc-900 shadow-[0_20px_40px_rgba(0,0,0,0.4)]'}`}
+      className="w-[calc(100vw-32px)] sm:w-[360px] h-[72vh] sm:h-[580px] max-h-[85vh] flex flex-col rounded-3xl shadow-lg overflow-hidden transition-all duration-300 bg-black/10 backdrop-blur-sm border border-white/20"
     >
-      <div className={`p-4 pb-2 flex justify-between items-center ${isLight ? 'border-b border-zinc-200/30' : 'border-b border-zinc-900/30'}`}>
+      <div className="p-4 pb-2 flex justify-between items-center border-b border-white/10">
         <div className="flex items-center gap-4">
-          <h2 className={`text-sm font-black tracking-widest uppercase pl-2 ${isLight ? 'text-zinc-900' : 'text-zinc-100'}`}>Settings</h2>
+          <h2 className="text-sm font-black tracking-widest uppercase pl-2 text-white">Settings</h2>
           <button 
             onClick={() => {
               const event = new CustomEvent('reset-simulation');
               window.dispatchEvent(event);
               onClose();
             }}
-            className={`cursor-pointer px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all shadow-sm ${
-              isLight 
-                ? 'bg-red-50 text-red-600 hover:bg-red-100 hover:text-red-700 border border-red-200' 
-                : 'bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20'
-            }`}
+            className="cursor-pointer px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all shadow-sm bg-red-500/20 hover:bg-red-500/30 text-red-100 border border-red-500/30"
           >
             Reset
           </button>
         </div>
-        <button onClick={onClose} className={`cursor-pointer p-1.5 rounded-full transition-colors ${isLight ? 'text-zinc-500 hover:text-zinc-900 hover:bg-black/5' : 'text-zinc-400 hover:text-white hover:bg-white/10'}`}>
+        <button onClick={onClose} className="cursor-pointer p-1.5 rounded-full transition-colors text-white/70 hover:text-white hover:bg-white/10">
           <X className="w-4 h-4" />
         </button>
       </div>
 
       <div className="px-4 py-2">
-        <div className={`p-1 rounded-full flex gap-1 ${isLight ? 'bg-black/5 border border-black/5' : 'bg-white/5 border border-white/5'}`}>
+        <div className="p-1 rounded-full flex gap-1 bg-black/20 border border-white/10">
           {tabs.map(tab => {
             const isActive = activeTab === tab.id;
             return (
@@ -81,18 +77,14 @@ export function ControlPanel({ settings, onChange, onClose }: Props) {
                 {isActive && (
                   <motion.div
                     layoutId="activeControlTab"
-                    className={`absolute inset-0 rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.08)] ${
-                      isLight 
-                        ? 'bg-white text-zinc-950 border border-zinc-200/50' 
-                        : 'bg-zinc-900 text-white border border-zinc-800/50'
-                    }`}
+                    className="absolute inset-0 rounded-full shadow-sm bg-white/20 border border-white/10"
                     transition={{ type: 'spring', stiffness: 400, damping: 28 }}
                   />
                 )}
                 <span className={`relative z-10 block text-center transition-colors duration-200 ${
                   isActive 
-                    ? (isLight ? 'text-zinc-950' : 'text-white')
-                    : (isLight ? 'text-zinc-500 hover:text-zinc-800' : 'text-zinc-400 hover:text-zinc-200')
+                    ? 'text-white'
+                    : 'text-white/50 hover:text-white/80'
                 }`}>
                   {tab.label}
                 </span>
@@ -136,7 +128,7 @@ export function ControlPanel({ settings, onChange, onClose }: Props) {
             {activeTab === 'visuals' && (
               <>
                 <div className="space-y-2">
-                  <span className={`text-[10px] font-bold uppercase tracking-widest block ${isLight ? 'text-zinc-500' : 'text-zinc-400'}`}>Theme</span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest block text-white/70">Theme</span>
                   <div className="flex gap-2">
                     {(['dark', 'light'] as const).map(t => (
                       <button
@@ -144,8 +136,8 @@ export function ControlPanel({ settings, onChange, onClose }: Props) {
                         onClick={() => onChange({ theme: t })}
                         className={`cursor-pointer flex-1 py-1.5 text-xs font-bold uppercase tracking-widest rounded-lg transition-colors ${
                           settings.theme === t 
-                            ? (isLight ? 'bg-zinc-900 text-white' : 'bg-zinc-200 text-[#0a0a0a]')
-                            : (isLight ? 'bg-zinc-100 text-zinc-500 hover:bg-zinc-200' : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700')
+                            ? 'bg-white/20 text-white'
+                            : 'bg-black/20 text-white/70 hover:bg-black/40 hover:text-white'
                         }`}
                       >
                         {t}
@@ -157,15 +149,15 @@ export function ControlPanel({ settings, onChange, onClose }: Props) {
                 {/* Fullscreen toggle */}
                 <div className="flex justify-between items-center cursor-pointer group" onClick={toggleFullscreen}>
                   <div className="flex flex-col gap-1 max-w-[70%]">
-                    <span className={`text-xs font-bold uppercase tracking-wider transition-colors ${isLight ? 'text-zinc-600 group-hover:text-zinc-900' : 'text-zinc-300 group-hover:text-white'}`}>
+                    <span className="text-xs font-bold uppercase tracking-wider transition-colors text-white">
                       Fullscreen
                     </span>
-                    <span className={`text-[11px] font-medium leading-relaxed ${isLight ? 'text-zinc-500' : 'text-zinc-500'}`}>
+                    <span className="text-[11px] font-medium leading-relaxed text-white/70">
                       {isFullscreen ? 'Press Esc or toggle to exit' : 'Expand to fill the entire display'}
                     </span>
                   </div>
-                  <div className={`w-10 h-5 rounded-full transition-colors relative flex-shrink-0 ${isFullscreen ? (isLight ? 'bg-zinc-900' : 'bg-zinc-200') : (isLight ? 'bg-zinc-200' : 'bg-zinc-800')}`}>
-                    <div className={`absolute top-1 w-3 h-3 rounded-full transition-transform ${isFullscreen ? 'translate-x-6' : 'translate-x-1'} ${isLight ? (isFullscreen ? 'bg-white' : 'bg-zinc-400') : 'bg-[#0a0a0a]'}`} />
+                  <div className={`w-10 h-5 rounded-full transition-colors relative flex-shrink-0 ${isFullscreen ? 'bg-white/40' : 'bg-white/10'}`}>
+                    <div className={`absolute top-1 w-3 h-3 rounded-full transition-transform ${isFullscreen ? 'translate-x-6' : 'translate-x-1'} bg-white`} />
                   </div>
                 </div>
 
@@ -181,7 +173,7 @@ export function ControlPanel({ settings, onChange, onClose }: Props) {
             {activeTab === 'audio' && (
               <>
                 <div className="space-y-2">
-                  <span className={`text-[10px] font-bold uppercase tracking-widest block ${isLight ? 'text-zinc-500' : 'text-zinc-400'}`}>Sound Theme</span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest block text-white/70">Sound Theme</span>
                   <div className="flex gap-2">
                     {(['arcade', 'smooth', 'calm'] as const).map(t => (
                       <button
@@ -189,8 +181,8 @@ export function ControlPanel({ settings, onChange, onClose }: Props) {
                         onClick={() => onChange({ soundTheme: t })}
                         className={`cursor-pointer flex-1 py-1.5 text-xs font-bold uppercase tracking-widest rounded-lg transition-colors ${
                           settings.soundTheme === t 
-                            ? (isLight ? 'bg-zinc-900 text-white' : 'bg-zinc-200 text-[#0a0a0a]')
-                            : (isLight ? 'bg-zinc-100 text-zinc-500 hover:bg-zinc-200' : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700')
+                            ? 'bg-white/20 text-white'
+                            : 'bg-black/20 text-white/70 hover:bg-black/40 hover:text-white'
                         }`}
                       >
                         {t}
@@ -210,33 +202,33 @@ export function ControlPanel({ settings, onChange, onClose }: Props) {
                 <div className="flex flex-col items-center gap-2">
                   <img src="https://github.com/codebysnorlax.png" alt="codebysnorlax" className={`w-14 h-14 rounded-full border-2 shadow-lg ${isLight ? 'border-zinc-200' : 'border-zinc-800'}`} />
                   <div className="text-center">
-                    <h3 className={`text-sm font-black tracking-widest uppercase ${isLight ? 'text-zinc-900' : 'text-white'}`}>Ravi Ranjan Sharma</h3>
-                    <p className={`text-[10px] uppercase font-bold tracking-wider ${isLight ? 'text-zinc-500' : 'text-zinc-400'}`}>@codebysnorlax</p>
+                    <h3 className="text-sm font-black tracking-widest uppercase text-white">Ravi Ranjan Sharma</h3>
+                    <p className="text-[10px] uppercase font-bold tracking-wider text-white/70">@codebysnorlax</p>
                   </div>
                 </div>
 
                 <div className="flex gap-2">
-                  <a href="https://x.com/codebysnorlax" target="_blank" rel="noopener noreferrer" className={`p-2 rounded-full transition-colors ${isLight ? 'text-zinc-500 hover:text-zinc-900 hover:bg-black/5' : 'text-zinc-400 hover:text-white hover:bg-white/10'}`}>
+                  <a href="https://x.com/codebysnorlax" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full transition-colors text-white/70 hover:text-white hover:bg-white/10">
                     <Twitter className="w-4 h-4" />
                   </a>
-                  <a href="https://linkedin.com/in/codebysnorlax" target="_blank" rel="noopener noreferrer" className={`p-2 rounded-full transition-colors ${isLight ? 'text-zinc-500 hover:text-zinc-900 hover:bg-black/5' : 'text-zinc-400 hover:text-white hover:bg-white/10'}`}>
+                  <a href="https://linkedin.com/in/codebysnorlax" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full transition-colors text-white/70 hover:text-white hover:bg-white/10">
                     <Linkedin className="w-4 h-4" />
                   </a>
-                  <a href="mailto:codebysnorlax@gmail.com" className={`p-2 rounded-full transition-colors ${isLight ? 'text-zinc-500 hover:text-zinc-900 hover:bg-black/5' : 'text-zinc-400 hover:text-white hover:bg-white/10'}`}>
+                  <a href="mailto:codebysnorlax@gmail.com" className="p-2 rounded-full transition-colors text-white/70 hover:text-white hover:bg-white/10">
                     <Mail className="w-4 h-4" />
                   </a>
-                  <a href="https://github.com/codebysnorlax" target="_blank" rel="noopener noreferrer" className={`p-2 rounded-full transition-colors ${isLight ? 'text-zinc-500 hover:text-zinc-900 hover:bg-black/5' : 'text-zinc-400 hover:text-white hover:bg-white/10'}`}>
+                  <a href="https://github.com/codebysnorlax" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full transition-colors text-white/70 hover:text-white hover:bg-white/10">
                     <Github className="w-4 h-4" />
                   </a>
-                  <a href="https://instagram.com/nr_snorlax" target="_blank" rel="noopener noreferrer" className={`p-2 rounded-full transition-colors ${isLight ? 'text-zinc-500 hover:text-zinc-900 hover:bg-black/5' : 'text-zinc-400 hover:text-white hover:bg-white/10'}`}>
+                  <a href="https://instagram.com/nr_snorlax" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full transition-colors text-white/70 hover:text-white hover:bg-white/10">
                     <Instagram className="w-4 h-4" />
                   </a>
-                  <a href="https://codebysnorlax.hashnode.dev/learning-journey" target="_blank" rel="noopener noreferrer" className={`p-2 rounded-full transition-colors ${isLight ? 'text-zinc-500 hover:text-zinc-900 hover:bg-black/5' : 'text-zinc-400 hover:text-white hover:bg-white/10'}`}>
+                  <a href="https://codebysnorlax.hashnode.dev/learning-journey" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full transition-colors text-white/70 hover:text-white hover:bg-white/10">
                     <BookOpen className="w-4 h-4" />
                   </a>
                 </div>
                 
-                <div className={`text-center text-[10.5px] leading-[1.6] max-w-[320px] px-2 ${isLight ? 'text-zinc-600' : 'text-zinc-400'}`}>
+                <div className="text-center text-[10.5px] leading-[1.6] max-w-[320px] px-2 text-white/80">
                   <SplittingText 
                     text="I'm a tech enthusiast who loves turning ideas into code—sometimes to solve real-world problems, and sometimes just because building things is fun. I'm passionate about creating innovative projects, exploring new technologies, and continuously learning along the way. Linux is my daily driver, and I enjoy experimenting with open-source tools, automating tasks, and diving into anything that sparks my curiosity. Whether it's a practical application, a random weekend project, or an idea that simply sounds cool, I'm always excited to build, break, learn, and improve." 
                     type="words" 
@@ -259,10 +251,10 @@ function Slider({ label, description, value, min, max, step, onChange, isLight }
     <div className="space-y-2">
       <div className="flex flex-col gap-1">
         <div className="flex justify-between items-center text-xs font-bold uppercase tracking-wider">
-          <span className={isLight ? 'text-zinc-600' : 'text-zinc-300'}>{label}</span>
-          <span className={`font-mono ${isLight ? 'text-zinc-900' : 'text-zinc-100'}`}>{value.toFixed(step < 1 ? 2 : 0)}</span>
+          <span className="text-white/90">{label}</span>
+          <span className="font-mono text-white">{value.toFixed(step < 1 ? 2 : 0)}</span>
         </div>
-        {description && <span className={`text-[11px] font-medium leading-relaxed ${isLight ? 'text-zinc-500' : 'text-zinc-500'}`}>{description}</span>}
+        {description && <span className="text-[11px] font-medium leading-relaxed text-white/70">{description}</span>}
       </div>
       <div className="pt-2">
         <ElasticSlider
@@ -271,8 +263,8 @@ function Slider({ label, description, value, min, max, step, onChange, isLight }
           maxValue={max}
           isStepped={true}
           stepSize={step}
-          leftIcon={<Minus className={`w-3 h-3 ${isLight ? 'text-zinc-400' : 'text-zinc-500'}`} />}
-          rightIcon={<Plus className={`w-3 h-3 ${isLight ? 'text-zinc-400' : 'text-zinc-500'}`} />}
+          leftIcon={<Minus className="w-3 h-3 text-white/50" />}
+          rightIcon={<Plus className="w-3 h-3 text-white/50" />}
           onChange={onChange}
           isLight={isLight}
         />
@@ -285,11 +277,11 @@ function Toggle({ label, description, checked, onChange, isLight }: { label: str
   return (
     <div className="flex justify-between items-center cursor-pointer group" onClick={() => onChange(!checked)}>
       <div className="flex flex-col gap-1 max-w-[70%]">
-        <span className={`text-xs font-bold uppercase tracking-wider transition-colors ${isLight ? 'text-zinc-600 group-hover:text-zinc-900' : 'text-zinc-300 group-hover:text-white'}`}>{label}</span>
-        {description && <span className={`text-[11px] font-medium leading-relaxed ${isLight ? 'text-zinc-500' : 'text-zinc-500'}`}>{description}</span>}
+        <span className="text-xs font-bold uppercase tracking-wider transition-colors text-white">{label}</span>
+        {description && <span className="text-[11px] font-medium leading-relaxed text-white/70">{description}</span>}
       </div>
-      <div className={`w-10 h-5 rounded-full transition-colors relative flex-shrink-0 ${checked ? (isLight ? 'bg-zinc-900' : 'bg-zinc-200') : (isLight ? 'bg-zinc-200' : 'bg-zinc-800')}`}>
-        <div className={`absolute top-1 w-3 h-3 rounded-full transition-transform ${checked ? 'translate-x-6' : 'translate-x-1'} ${isLight ? (checked ? 'bg-white' : 'bg-zinc-400') : 'bg-[#0a0a0a]'}`} />
+      <div className={`w-10 h-5 rounded-full transition-colors relative flex-shrink-0 ${checked ? 'bg-white/40' : 'bg-white/10'}`}>
+        <div className={`absolute top-1 w-3 h-3 rounded-full transition-transform ${checked ? 'translate-x-6' : 'translate-x-1'} bg-white`} />
       </div>
     </div>
   );

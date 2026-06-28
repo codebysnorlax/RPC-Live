@@ -53,6 +53,7 @@ export interface Stats {
   collisions: number;
   conversions: number;
   fps: number;
+  duration?: number;
 }
 
 export interface MatchHistory {

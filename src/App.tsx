@@ -22,7 +22,7 @@ export default function App() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<SimulationEngine | null>(null);
   
-  const [stats, setStats] = useState<Stats>({ total: 0, rock: 0, paper: 0, scissors: 0, collisions: 0, conversions: 0, fps: 0 });
+  const [stats, setStats] = useState<Stats>({ total: 0, rock: 0, paper: 0, scissors: 0, collisions: 0, conversions: 0, fps: 0, duration: 0 });
   const [winner, setWinner] = useState<EntityType | null>(null);
   const [gameState, setGameState] = useState<'betting' | 'playing' | 'ended'>('betting');
   const [bet, setBet] = useState<EntityType | null>(null);
@@ -172,10 +172,10 @@ export default function App() {
         <Popover.Root open={showControls} onOpenChange={setShowControls}>
           <Popover.Trigger asChild>
             <button 
-              className={`cursor-pointer absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 p-3 rounded-full backdrop-blur-md shadow-2xl border transition-all active:scale-95 ${
+              className={`cursor-pointer absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 p-3 rounded-full backdrop-blur-md shadow-md border transition-all active:scale-95 ${
                 settings.theme === 'light' 
-                  ? 'bg-white/70 hover:bg-white/90 text-zinc-600 hover:text-zinc-900 border-white/50 shadow-[0_8px_32px_rgba(0,0,0,0.1)]' 
-                  : 'bg-zinc-900/80 hover:bg-zinc-800 text-zinc-300 hover:text-white border-zinc-800'
+                  ? 'bg-black/5 hover:bg-black/10 text-white border-white/10' 
+                  : 'bg-black/20 hover:bg-black/30 text-white border-white/5'
               }`}
               title="Settings"
             >
