@@ -211,7 +211,13 @@ export class SimulationEngine {
         else return;
 
         if (this.settings.soundEnabled) {
-          audio.playCollision(this.settings.soundVolume, this.settings.soundTheme);
+          // 🔊 AUDIO: Scale collision volume based on relative impact speed
+          const relativeVelocity = Matter.Vector.sub(bodyA.velocity, bodyB.velocity);
+          const speed = Matter.Vector.magnitude(relativeVelocity);
+          const maxExpectedSpeed = this.settings.maxSpeed * this.settings.globalSpeed * 2;
+          const volumeScaling = Math.min(speed / (maxExpectedSpeed || 1), 1.0);
+          
+          audio.playCollision(this.settings.soundVolume * volumeScaling, this.settings.soundTheme);
         }
 
         if (this.settings.enableConversions) {
@@ -229,7 +235,8 @@ export class SimulationEngine {
           this.spawnParticles(loser.position.x, loser.position.y, loser.label as EntityType);
           
           if (this.settings.soundEnabled) {
-            audio.playConversion(loser.label, this.settings.soundVolume, this.settings.soundTheme);
+            // 🔊 AUDIO: Conversion sound
+            audio.playConversion(loser.label, this.settings.soundVolume * 0.5, this.settings.soundTheme);
           }
 
           if (this.settings.comboChains) {

@@ -1,5 +1,5 @@
-import { Stats } from '../lib/types';
-import { TYPE_COLORS } from '../lib/assets';
+import { Stats } from '../core/types';
+import { TYPE_COLORS } from '../core/assets';
 import { Clock } from 'lucide-react';
 
 const formatTime = (seconds?: number) => {

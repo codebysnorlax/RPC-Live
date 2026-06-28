@@ -4,7 +4,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import { SimulationEngine } from './lib/engine';
+import { SimulationEngine } from './core/engine';
 import { StatsBar } from './components/StatsBar';
 import { VictoryScreen } from './components/VictoryScreen';
 import { BettingScreen } from './components/BettingScreen';
@@ -13,8 +13,9 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ThemeTogglerButton } from './components/ThemeTogglerButton';
 import { Settings } from 'lucide-react';
 import { ControlPanel } from './components/ControlPanel';
-import { Stats, EntityType, GameSettings } from './lib/types';
-import { audio } from './lib/audio';
+import { Stats, EntityType, GameSettings } from './core/types';
+import { audio } from './core/audio';
+import { detectGifSituation, resetGifTracker, GifState } from './core/GifReactor';
 
 const STATIC_NOISE_SVG = `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.07'/%3E%3C/svg%3E")`;
 
@@ -29,6 +30,10 @@ export default function App() {
 
   const [focusMode, setFocusMode] = useState(false);
   const [showControls, setShowControls] = useState(false);
+
+  // GIF REACTOR: state
+  const [gifState, setGifState] = useState<GifState>({ situation: null, gifUrl: null, label: '' });
+  const gifTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [settings, setSettings] = useState<GameSettings>({
     play: true,
@@ -66,6 +71,20 @@ export default function App() {
     setSettings(prev => ({ ...prev, ...newSettings }));
   };
 
+  // GIF REACTOR: detect situations on stats change
+  useEffect(() => {
+    if (gameState !== 'playing') return;
+    const gifResult = detectGifSituation(stats);
+    if (gifResult.situation !== null) {
+      setGifState(gifResult);
+      if (gifTimerRef.current) clearTimeout(gifTimerRef.current);
+      gifTimerRef.current = setTimeout(
+        () => setGifState({ situation: null, gifUrl: null, label: '' }),
+        gifResult.duration || 3000
+      );
+    }
+  }, [stats, gameState]);
+
   // Initialization
   useEffect(() => {
     if (!canvasRef.current) return;
@@ -98,6 +117,9 @@ export default function App() {
       window.removeEventListener('keydown', handleInteraction);
     };
     const handleReset = () => {
+      // GIF REACTOR: reset tracker on simulation reset
+      resetGifTracker();
+      setGifState({ situation: null, gifUrl: null, label: '' });
       engineRef.current?.reset(0, 0, 0);
       engineRef.current?.stop();
       setGameState('betting');
@@ -133,6 +155,9 @@ export default function App() {
   };
 
   const handleRestart = () => {
+    // GIF REACTOR: reset tracker on restart
+    resetGifTracker();
+    setGifState({ situation: null, gifUrl: null, label: '' });
     engineRef.current?.reset(0, 0, 0);
     engineRef.current?.stop();
     setGameState('betting');
@@ -221,6 +246,28 @@ export default function App() {
             ref={canvasRef} 
             className="absolute inset-0 block w-full h-full touch-none"
           />
+
+          {/* GIF REACTOR: overlay */}
+          {gifState.gifUrl && (
+            <div style={{
+              position: 'absolute',
+              bottom: 20,
+              left: 20,
+              zIndex: 50,
+              animation: 'gifFadeIn 0.3s ease',
+              pointerEvents: 'none',
+            }}>
+              <img
+                src={gifState.gifUrl}
+                alt=""
+                style={{
+                  width: 140,
+                  borderRadius: 12,
+                  border: '2px solid rgba(255,255,255,0.2)',
+                }}
+              />
+            </div>
+          )}
         </div>
       </main>
     </div>

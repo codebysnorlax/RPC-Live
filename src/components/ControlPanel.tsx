@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import { GameSettings } from '../lib/types';
+import { GameSettings } from '../core/types';
 import { X, Minus, Plus, Twitter, Linkedin, Mail, Github, Instagram, BookOpen, Maximize2, Minimize2 } from 'lucide-react';
-import ElasticSlider from './ElasticSlider';
+import ElasticSlider from './ui/ElasticSlider';
 import { motion, AnimatePresence } from 'motion/react';
-import { SplittingText } from './SplittingText';
+import { SplittingText } from './ui/SplittingText';
 
 interface Props {
   settings: GameSettings;

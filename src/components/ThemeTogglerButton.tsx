@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { Sun, Moon } from 'lucide-react';
-import { GameSettings } from '../lib/types';
-import { RippleButton } from './RippleButton';
+import { GameSettings } from '../core/types';
+import { RippleButton } from './ui/RippleButton';
 
 interface Props {
   theme: 'light' | 'dark';

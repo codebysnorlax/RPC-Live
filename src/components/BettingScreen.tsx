@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { EntityType } from '../lib/types';
-import { TYPE_COLORS, SVG_ASSETS } from '../lib/assets';
-import ElasticSlider from './ElasticSlider';
+import { EntityType } from '../core/types';
+import { TYPE_COLORS, SVG_ASSETS } from '../core/assets';
+import ElasticSlider from './ui/ElasticSlider';
 import { Minus, Plus } from 'lucide-react';
-import { SplittingText } from './SplittingText';
-import { RippleButton } from './RippleButton';
+import { SplittingText } from './ui/SplittingText';
+import { RippleButton } from './ui/RippleButton';
 
 interface Props {
   onStart: (bet: EntityType | null, initialCounts: { rock: number, paper: number, scissors: number }, speed: number) => void;

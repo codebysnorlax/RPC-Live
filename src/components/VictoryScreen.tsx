@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { EntityType } from '../lib/types';
-import { TYPE_COLORS, SVG_ASSETS } from '../lib/assets';
+import { EntityType } from '../core/types';
+import { TYPE_COLORS, SVG_ASSETS } from '../core/assets';
 import gsap from 'gsap';
-import { SplittingText } from './SplittingText';
-import { RippleButton } from './RippleButton';
+import { SplittingText } from './ui/SplittingText';
+import { RippleButton } from './ui/RippleButton';
 
 interface Props {
   winner: EntityType | null;
