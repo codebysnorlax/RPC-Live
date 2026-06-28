@@ -107,11 +107,19 @@ export default function App() {
   // GIF REACTOR: winning/losing gif on game end
   useEffect(() => {
     if (gameState === 'ended' && bet) {
-      if (gifTimerRef.current) clearTimeout(gifTimerRef.current);
-      if (winner === bet) {
-        setGifState({ situation: 'winning' as any, gifUrl: '/gifs/scuba-scuba-cat-chill.gif', label: '' });
+      const showEndgameGif = () => {
+        if (winner === bet) {
+          setGifState({ situation: 'winning' as any, gifUrl: '/gifs/scuba-scuba-cat-chill.gif', label: '' });
+        } else {
+          setGifState({ situation: 'extinction' as any, gifUrl: '/gifs/guy-crying-meme-guy-crying.gif', label: '' });
+        }
+      };
+
+      if (gifTimerRef.current) {
+        clearTimeout(gifTimerRef.current);
+        gifTimerRef.current = setTimeout(showEndgameGif, 5000);
       } else {
-        setGifState({ situation: 'extinction' as any, gifUrl: '/gifs/guy-crying-meme-guy-crying.gif', label: '' });
+        showEndgameGif();
       }
     }
   }, [gameState, winner, bet]);
