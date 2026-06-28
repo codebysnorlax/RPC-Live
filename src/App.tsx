@@ -293,18 +293,24 @@ export default function App() {
           />
 
           {/* GIF REACTOR: overlay */}
-          {gifState.gifUrl && (
-            <div 
-              className="absolute bottom-16 left-4 sm:bottom-20 sm:left-6 md:bottom-8 md:left-8 z-50 pointer-events-none"
-              style={{ animation: 'gifFadeIn 0.3s ease' }}
-            >
-              <img
-                src={gifState.gifUrl}
-                alt=""
-                className="w-24 sm:w-28 md:w-36 lg:w-40 rounded-xl border-2 border-white/20 shadow-lg object-contain"
-              />
-            </div>
-          )}
+          <AnimatePresence>
+            {gifState.gifUrl && (
+              <motion.div 
+                key={gifState.gifUrl}
+                initial={{ opacity: 0, scale: 0.3, y: 50, x: -20, rotate: -15 }}
+                animate={{ opacity: 1, scale: 1, y: 0, x: 0, rotate: 0 }}
+                exit={{ opacity: 0, scale: 0.5, y: 50, x: -20, rotate: 15 }}
+                transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                className="absolute bottom-16 left-4 sm:bottom-20 sm:left-6 md:bottom-8 md:left-8 z-50 pointer-events-none"
+              >
+                <img
+                  src={gifState.gifUrl}
+                  alt=""
+                  className="w-24 sm:w-28 md:w-36 lg:w-40 rounded-xl border-2 border-white/20 shadow-2xl object-contain"
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </main>
     </div>
