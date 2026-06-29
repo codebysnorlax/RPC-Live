@@ -1,20 +1,10 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# rock paper scissors sim
 
-# Run and deploy your AI Studio app
+endless 2d physics battle sim where rocks, papers, and scissors actually fight each other.
+powered by matter.js with real collision physics, particle effects, and live stats.
 
-This contains everything you need to run your app locally.
+live at rps.snorlax.online (link expires april 2027)
 
-View your app in AI Studio: https://ai.studio/apps/56134c70-93d9-4617-93c6-6f09f54e984e
+## stack
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+react, matter.js, tailwind, gsap, vite
